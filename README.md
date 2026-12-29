@@ -49,10 +49,12 @@ npm run dev
 
 `npm run build`로 만든 `dist` 폴더 **안의 파일 전부**를 서버의 원하는 폴더에 올립니다. 상대 경로로 빌드해서 하위 폴더에서도 동작합니다.
 
+이력서(`public/resume.pdf`)는 저장소에 넣지 않았습니다. 빌드하기 전에 직접 넣어야 이력서 다운로드가 동작합니다.
+
 ## 폴더 구조
 
 ```
-public/         이미지, 이력서, 파비콘
+public/         이미지, 파비콘
 src/
   components/   헤더, 푸터, 수국, 손글씨 등 공통 요소
   sections/     Intro, MainVisual(About), Projects, Contact

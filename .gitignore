@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# 이력서: 개인정보라 저장소에는 올리지 않음 (빌드할 때 public 폴더에 직접 넣기)
+public/resume.pdf
