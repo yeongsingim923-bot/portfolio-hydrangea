@@ -1,0 +1,86 @@
+.handwritten {
+    position: relative;
+    display: block;
+    width: max-content;          /* 빛이 글자 너비만큼만 지나가게 */
+}
+
+/* 쓰는 동안 진짜 글자는 자리만 차지 */
+.handwritten-text {
+    opacity: 0;
+}
+
+/* 빛: 같은 글자를 겹치고 빛나는 부분만 보이게 (g 꼬리가 잘리지 않게 사방으로 0.25em 넓힘) */
+.handwritten-shine {
+    position: absolute;
+    top: -0.25em;
+    left: -0.25em;
+    padding: 0.25em;
+    background-image: linear-gradient(
+        105deg,
+        transparent 41%,
+        #7DB4EC 47%,
+        #FFFFFF 50%,
+        #7DB4EC 53%,
+        transparent 59%
+    );
+    background-size: 250% 100%;
+    background-repeat: no-repeat;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    pointer-events: none;
+    animation: nameShine ease-in-out both;
+}
+
+@keyframes nameShine {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: 0% 0;
+    }
+}
+
+/* 글자 크기(1em)를 100으로 보는 좌표 */
+.handwritten-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1em;
+    height: 1em;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.handwritten-svg text {
+    fill: currentColor;
+    font-size: 100px;
+}
+
+/* 펜: 지나간 자리만 글자가 드러남 */
+.handwritten-pen {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 14;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 2;
+    animation: penWrite linear both;
+}
+
+@keyframes penWrite {
+    from {
+        stroke-dashoffset: 1;
+        opacity: 0;
+    }
+
+    1% {
+        opacity: 1;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+        opacity: 1;
+    }
+}

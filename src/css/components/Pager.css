@@ -1,0 +1,76 @@
+.pager {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+}
+
+.pager-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: max(32px, 44 * var(--u));
+    height: max(32px, 44 * var(--u));
+    transition: opacity 0.3s ease;
+}
+
+.pager-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.25s ease;
+}
+
+/* 마우스를 올리면 화살표가 그 방향으로 살짝 */
+.pager-btn:not(:disabled):hover svg {
+    transform: translateX(4px);
+}
+
+.pager-btn:first-child:not(:disabled):hover svg {
+    transform: translateX(-4px);
+}
+
+/* 첫 페이지의 <, 마지막 페이지의 > */
+.pager-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.pager-num {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+/* 바뀐 숫자가 아래에서 올라오기 */
+.pager-current {
+    display: inline-block;
+    animation: pagerNum 0.35s ease both;
+}
+
+@keyframes pagerNum {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pager-btn,
+    .pager-btn svg {
+        transition: none;
+    }
+
+    .pager-current {
+        animation: none;
+    }
+}

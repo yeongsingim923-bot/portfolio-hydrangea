@@ -1,0 +1,208 @@
+/* --u: 시안의 1px. 화면이 좁거나 낮으면 같이 작아짐 */
+.contact {
+    --u: min(1px, 100vw / 1440, 100vh / 900);
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-inner {
+    flex: 1;
+    padding: calc(116 * var(--u)) var(--side) 0;
+}
+
+/* 제목 + 인사말 */
+.contact-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 0 calc(62 * var(--u));
+}
+
+.contact-title {
+    font-family: var(--font-title);
+    font-weight: 900;
+    font-size: calc(130 * var(--u));
+    line-height: 0.85;
+    letter-spacing: 0;
+}
+
+.contact-thanks {
+    font-family: var(--font-serif);
+    font-size: calc(34 * var(--u));
+    line-height: 1.25;
+    text-align: right;
+}
+
+/* 연락처 목록 */
+.contact-list {
+    position: relative;
+    z-index: 1;
+    border-top: 2px solid var(--blue);
+}
+
+.contact-item {
+    border-bottom: 1px solid var(--blue);
+}
+
+.contact-row {
+    display: grid;
+    grid-template-columns: calc(251 * var(--u)) 1fr auto;
+    align-items: center;
+    height: calc(78 * var(--u));
+}
+
+.contact-label {
+    font-size: max(12px, 16 * var(--u));
+    font-weight: 700;
+}
+
+.contact-text {
+    font-size: max(15px, 24 * var(--u));
+    font-weight: 700;
+}
+
+.contact-arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(52 * var(--u));
+    height: calc(52 * var(--u));
+    border-radius: 50%;
+    background-color: var(--cream);
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.contact-arrow svg {
+    width: 45%;
+    height: 45%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 마우스를 올리면 버튼이 코랄로 */
+a.contact-row:hover .contact-arrow,
+a.contact-row:focus-visible .contact-arrow {
+    background-color: var(--coral);
+    color: var(--cream);
+}
+
+/* 주소가 없을 때 */
+.contact-row.is-disabled {
+    cursor: default;
+}
+
+/* 꽃 */
+.contact-flowers {
+    position: absolute;
+    top: calc(117 * var(--u));
+    right: calc(-36 * var(--u));
+    width: calc(781 * var(--u));
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+}
+
+.contact .footer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+/* 태블릿 세로 · 휴대폰 */
+@media (max-width: 768px) {
+    .contact {
+        --side: 24px;
+    }
+
+    .contact-inner {
+        padding: 8vh var(--side) 0;
+    }
+
+    .contact-top {
+        flex-direction: column;
+        gap: 20px;
+        padding: 0 0 5vh;
+    }
+
+    .contact-title {
+        font-size: 17vw;
+    }
+
+    .contact-thanks {
+        font-size: 24px;
+        text-align: left;
+    }
+
+    /* 글자를 덜 가리게 아래쪽으로 */
+    .contact-flowers {
+        top: auto;
+        right: -20vw;
+        bottom: -110px;
+        width: 95vw;
+    }
+
+    /* 작은 글자를 큰 글자 위로 */
+    .contact-row {
+        grid-template-columns: 1fr auto;
+        height: auto;
+        padding: 14px 0;
+    }
+
+    .contact-text {
+        grid-row: 2;
+        font-size: 16px;
+    }
+
+    .contact-arrow {
+        grid-row: 1 / 3;
+        grid-column: 2;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* 등장: 제목 → 인사말 → 목록이 아래에서 살짝 올라오기 (Projects와 같은 세기) */
+.contact-title,
+.contact-thanks,
+.contact-list {
+    opacity: 0;
+}
+
+.is-started .contact-title {
+    animation: contactRise 0.7s 0.1s ease-out both;
+}
+
+.is-started .contact-thanks {
+    animation: contactRise 0.7s 0.25s ease-out both;
+}
+
+.is-started .contact-list {
+    animation: contactRise 0.7s 0.4s ease-out both;
+}
+
+@keyframes contactRise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 움직임 줄이기 설정이면 처음부터 다 보이기 */
+@media (prefers-reduced-motion: reduce) {
+    .contact .contact-title,
+    .contact .contact-thanks,
+    .contact .contact-list {
+        opacity: 1;
+        animation: none;
+    }
+}

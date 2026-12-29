@@ -1,0 +1,50 @@
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid var(--blue);
+    background-color: var(--cream);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-100%);
+    transition: opacity 0.4s, transform 0.4s, visibility 0.4s;
+}
+
+.show-header .header {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--header);
+}
+
+.logo a {
+    display: block;
+    width: 40px;
+    height: 44px;
+    background-image: url("/images/logo.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    font-size: 0px;
+}
+
+.gnb ul {
+    display: flex;
+    gap: 56px;
+}
+
+.gnb a {
+    display: block;
+    padding: 10px 0;
+    font-size: 18px;
+}

@@ -1,0 +1,225 @@
+/*
+  --u: 시안(1440 x 900)의 1px. 화면이 좁거나 낮으면 같이 작아짐
+  118px은 줄어들지 않는 작은 글자들의 높이
+*/
+.intro {
+    --u: min(1px, 100vw / 1440, (100vh - 118px) / 782);
+    --flower: var(--u);          /* 수국만 따로 쓰는 단위 */
+    --side: min(80px, 100vw / 18);
+    position: relative;
+    overflow: hidden;
+}
+
+.intro-inner {
+    display: flex;
+    flex-direction: column;
+    padding: calc(44 * var(--u)) var(--side) calc(24 * var(--u));
+}
+
+.intro-label {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+/* 이름 */
+.intro-title-box {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: calc(24 * var(--u));
+    padding: calc(250 * var(--u)) 0 0;
+}
+
+.intro-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: calc(132 * var(--u));
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.intro-sub {
+    font-size: 14px;
+}
+
+/* 수면 */
+.intro-water-area {
+    position: relative;
+    width: 100%;
+    padding: calc(244 * var(--u)) 0 0;
+}
+
+.intro-water {
+    height: 1px;
+    background-color: var(--blue);
+}
+
+.intro-floating {
+    position: absolute;
+    bottom: 0;
+    left: calc(187 * var(--u));
+    width: calc(154 * var(--u));
+    transform: translateY(45%);
+    pointer-events: none;
+}
+
+/* SINCE가 남는 공간을 차지해서 ENTER를 맨 아래로 */
+.intro-since {
+    flex: 1;
+    padding: calc(40 * var(--u)) 0 calc(24 * var(--u));
+    font-size: 14px;
+}
+
+/* 수국 */
+.intro-hydrangea {
+    position: absolute;
+    top: calc(-140 * var(--flower));
+    right: calc(-60 * var(--flower));   /* 이름과 겹치지 않게 오른쪽으로 */
+    width: calc(911 * var(--flower));
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+.intro-hydrangea.is-hidden {
+    opacity: 0;
+}
+
+/* 점묘 수국: 파도에 밀린 점이 잘리지 않게 이미지보다 넓게 */
+.intro-points {
+    position: absolute;
+    top: 0;
+    right: calc(-60 * var(--flower));
+    width: calc(1120 * var(--flower));
+    height: 100%;
+    pointer-events: none;
+}
+
+/* ENTER */
+.intro-enter {
+    align-self: center;
+    padding: 10px 16px;
+    font-size: 14px;
+}
+
+/* 태블릿 세로 · 휴대폰: 위에는 수국, 그 아래에 이름 */
+@media (max-width: 768px) {
+    .intro {
+        --flower: min(100vw / 700, 100vh / 1520);
+        --side: 24px;
+    }
+
+    .intro-inner {
+        padding: 24px var(--side);
+    }
+
+    .intro-title-box {
+        gap: 12px;
+        padding: calc(1010 * var(--flower) - 46px) 0 0;
+    }
+
+    .intro-title {
+        font-size: min(15vw, 13vh);
+    }
+
+    .intro-water-area {
+        padding: 5vh 0 0;
+    }
+
+    .intro-floating {
+        left: 45%;
+        width: 72px;
+    }
+
+    .intro-since {
+        padding: 16px 0 0;
+    }
+}
+
+/* 이름이 써지는 동안(2.7초) 나머지가 차례로 나타나기: 두 번째 숫자가 나타나는 시각 */
+.intro-label,
+.intro-sub,
+.intro-water,
+.intro-floating,
+.intro-since,
+.intro-enter {
+    opacity: 0;
+}
+
+.is-started .intro-label {
+    animation: introRise 0.7s 0.4s ease-out both;
+}
+
+.is-started .intro-sub {
+    animation: introRise 0.7s 1s ease-out both;
+}
+
+.is-started .intro-water {
+    transform-origin: left;
+    animation: introLine 1.3s 1.2s ease-in-out both;
+}
+
+.is-started .intro-floating {
+    animation: introFade 0.8s 1.5s ease-out both;
+}
+
+.is-started .intro-since {
+    animation: introRise 0.7s 1.9s ease-out both;
+}
+
+.is-started .intro-enter {
+    animation: introRise 0.7s 2.4s ease-out both;
+}
+
+/* 아래에서 살짝 올라오기 */
+@keyframes introRise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 수면 선: 왼쪽에서 오른쪽으로 그어지기 */
+@keyframes introLine {
+    from {
+        opacity: 1;
+        transform: scaleX(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+@keyframes introFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* 움직임 줄이기 설정이면 처음부터 다 보이기 */
+@media (prefers-reduced-motion: reduce) {
+    .intro .intro-label,
+    .intro .intro-sub,
+    .intro .intro-water,
+    .intro .intro-floating,
+    .intro .intro-since,
+    .intro .intro-enter {
+        opacity: 1;
+        animation: none;
+    }
+}

@@ -1,0 +1,475 @@
+/* 목록 영역 */
+.projects-list-inner {
+    display: flex;
+    flex-direction: column;
+    padding: calc(18 * var(--u)) var(--side) calc(15 * var(--u));
+}
+
+/* 목록 + 미리보기: 처음엔 목록만, 올리면 오른쪽 460px 열림 */
+.projects-body {
+    display: grid;
+    grid-template-columns: 1fr 0px;
+    gap: 0;
+    flex: 1;
+    transition: grid-template-columns 0.5s ease, gap 0.5s ease;
+}
+
+.projects-body.is-active {
+    grid-template-columns: 1fr calc(460 * var(--u));
+    gap: calc(20 * var(--u));
+}
+
+.projects-list-col {
+    min-width: 0;
+}
+
+/* PROJECTS / HOVER TO OPEN */
+.projects-list-head {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 0 calc(4 * var(--u));
+    border-bottom: 1.5px solid var(--cream);
+    font-size: max(12px, 13 * var(--u));
+    line-height: 1;
+}
+
+/* 한 줄 */
+.projects-item {
+    border-bottom: 1px solid rgba(245, 234, 213, 0.6);
+    transition: background-color 0.3s;
+}
+
+.projects-item.is-open {
+    background-color: rgba(245, 234, 213, 0.15);
+}
+
+.projects-item-head {
+    display: grid;
+    grid-template-columns: calc(88 * var(--u)) 1fr calc(56 * var(--u));
+    align-items: center;
+    width: 100%;
+    height: calc(74 * var(--u));
+    text-align: left;
+    transition: height 0.4s ease;
+}
+
+/* 하나가 펼쳐지면: 나머지는 42px, 펼친 줄 제목은 68px */
+.projects-body.is-active .projects-item-head {
+    height: calc(41 * var(--u));
+}
+
+.projects-body.is-active .projects-item.is-open .projects-item-head {
+    height: calc(68 * var(--u));
+}
+
+.projects-item-num {
+    font-size: max(13px, 18 * var(--u));
+    font-weight: 700;
+}
+
+.projects-item-name {
+    font-size: max(15px, 22 * var(--u));
+    font-weight: 700;
+    transition: font-size 0.4s ease;
+}
+
+.projects-body.is-active .projects-item-num,
+.projects-body.is-active .projects-item-name {
+    font-size: max(13px, 16 * var(--u));
+}
+
+.projects-body.is-active .projects-item-name {
+    font-size: max(13px, 18 * var(--u));
+}
+
+.projects-item.is-open .projects-item-num {
+    font-size: max(13px, 18 * var(--u));
+}
+
+.projects-item.is-open .projects-item-name {
+    font-size: calc(30 * var(--u));
+}
+
+/* 구분: 펼친 프로젝트에만 이름 옆에 보이기 */
+.projects-item-kind {
+    display: none;
+    margin: 0 0 0 calc(14 * var(--u));
+    font-size: max(12px, 15 * var(--u));
+    font-weight: 400;
+}
+
+.projects-item.is-open .projects-item-kind {
+    display: inline-block;
+    animation: projectsKind 0.4s 0.1s ease-out both;
+}
+
+@keyframes projectsKind {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.projects-item-sign {
+    font-size: max(15px, 22 * var(--u));
+    font-weight: 400;
+    text-align: center;
+}
+
+/* 펼쳐지는 부분: 0fr → 1fr 로 높이를 부드럽게 */
+.projects-item-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease;
+}
+
+.projects-item.is-open .projects-item-body {
+    grid-template-rows: 1fr;
+}
+
+.projects-item-clip {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.projects-item-detail {
+    display: grid;
+    grid-template-columns: calc(88 * var(--u)) 1fr calc(302 * var(--u));
+    padding: 0 0 calc(22 * var(--u));
+}
+
+.projects-item-text {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: calc(26 * var(--u));
+}
+
+.projects-item-desc {
+    font-size: max(12px, 15 * var(--u));
+    line-height: 1.3;
+    white-space: pre-line;
+}
+
+/* 담당 · 기술 */
+.projects-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: calc(6 * var(--u));
+    font-size: max(12px, 14 * var(--u));
+    line-height: 1.2;
+}
+
+.projects-item-info div {
+    display: flex;
+    gap: calc(14 * var(--u));
+}
+
+.projects-item-info dt {
+    flex-shrink: 0;
+    font-weight: 700;
+}
+
+.projects-item-info dd {
+    margin: 0;
+}
+
+/* 버튼 */
+.projects-item-btns {
+    display: flex;
+    flex-direction: column;
+    gap: calc(12 * var(--u));
+}
+
+.projects-btn-row {
+    display: flex;
+    gap: calc(12 * var(--u));
+}
+
+.projects-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    height: calc(47 * var(--u));
+    border: 1px solid var(--cream);
+    font-size: max(13px, 16 * var(--u));
+    font-weight: 500;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.projects-btn:hover {
+    background-color: var(--cream);
+    color: var(--blue);
+}
+
+.projects-btn-full {
+    flex: none;
+    gap: calc(16 * var(--u));
+    height: calc(52 * var(--u));
+    background-color: var(--cream);
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.projects-btn-full:hover {
+    background-color: var(--coral);
+    border-color: var(--coral);
+    color: var(--cream);
+}
+
+/* 주소가 없을 때 */
+.projects-btn.is-disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.projects-btn.is-disabled:hover {
+    background-color: transparent;
+    color: var(--cream);
+}
+
+/* 미리보기 */
+.projects-preview {
+    overflow: hidden;
+    padding: calc(18 * var(--u)) 0 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.projects-body.is-active .projects-preview {
+    opacity: 1;
+    transition-delay: 0.15s;
+}
+
+/* 열리는 동안 내용이 찌그러지지 않게 너비 고정 */
+.projects-preview-inner {
+    width: calc(460 * var(--u));
+}
+
+.projects-preview-box {
+    position: relative;
+    height: calc(238 * var(--u));
+    border: 1px solid var(--cream);
+    background-color: rgba(245, 234, 213, 0.15);
+    overflow: hidden;
+}
+
+/* 이미지끼리 겹쳐 두고 바뀔 때 페이드 */
+.projects-preview-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.projects-preview-img.is-show {
+    opacity: 1;
+}
+
+.projects-preview-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: calc(10 * var(--u)) 0 0;
+}
+
+.projects-preview-title {
+    font-family: var(--font-serif);
+    font-size: calc(32 * var(--u));
+    line-height: 1;
+}
+
+.projects-preview-title strong {
+    padding: 0 0 0 calc(14 * var(--u));
+    font-family: var(--font-body);
+    font-size: max(15px, 22 * var(--u));
+    font-weight: 700;
+}
+
+.projects-preview-count {
+    font-size: max(12px, 14 * var(--u));
+}
+
+.projects-preview-desc {
+    padding: calc(12 * var(--u)) 0 0;
+    font-size: max(12px, 13 * var(--u));
+    line-height: 1.4;
+    white-space: pre-line;
+}
+
+/* 프로젝트: 위쪽(크림) + 아래쪽(블루)을 세로로 쌓기 */
+.projects {
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 위쪽 */
+.projects-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: calc(64 * var(--u)) var(--side) calc(44 * var(--u));
+}
+
+.projects-title-box {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: calc(24 * var(--u));
+}
+
+.projects-title {
+    font-family: var(--font-title);
+    font-weight: 900;
+    font-size: calc(130 * var(--u));
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+}
+
+.projects-bar {
+    width: calc(198 * var(--u));
+    height: calc(22 * var(--u));
+    background-color: var(--coral);
+}
+
+.projects-desc {
+    position: relative;
+    z-index: 1;
+    font-size: max(13px, 16 * var(--u));
+    line-height: 1.35;
+    text-align: right;
+}
+
+/* 꽃 */
+.projects-flowers {
+    position: absolute;
+    /* 설명 글자가 최소 크기(13px)에 걸리면 겹치지 않게 꽃을 더 올림 */
+    top: calc(-170 * var(--u) - 8 * max(0px, 13px - 16 * var(--u)));
+    right: calc(-151 * var(--u));
+    width: calc(794 * var(--u));
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+}
+
+/* 아래쪽 블루 영역 */
+.projects-list-area {
+    display: flex;
+    justify-content: center;
+    flex: 1;
+    width: 100%;
+    background-color: var(--blue);
+    color: var(--cream);
+}
+
+/* 페이지 넘김: 빠질 때 넘치는 부분 가리기 */
+.projects-list-col {
+    overflow: hidden;
+}
+
+/* 새 목록이 들어올 때 (줄마다 조금씩 늦게) */
+.projects-list.is-next .projects-item {
+    animation: listInNext 0.5s ease both;
+}
+
+.projects-list.is-prev .projects-item {
+    animation: listInPrev 0.5s ease both;
+}
+
+@keyframes listInNext {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes listInPrev {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 지금 목록이 빠질 때 */
+.projects-list {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.projects-list.is-next.is-leaving {
+    opacity: 0;
+    transform: translateX(-40px);
+}
+
+.projects-list.is-prev.is-leaving {
+    opacity: 0;
+    transform: translateX(40px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projects-list,
+    .projects-list .projects-item {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* 등장: 제목 → 막대 → 설명이 아래에서 살짝 올라오기 */
+.projects-title,
+.projects-bar,
+.projects-desc {
+    opacity: 0;
+}
+
+.is-started .projects-title {
+    animation: projectsRise 0.7s 0.1s ease-out both;
+}
+
+.is-started .projects-bar {
+    animation: projectsRise 0.7s 0.25s ease-out both;
+}
+
+.is-started .projects-desc {
+    animation: projectsRise 0.7s 0.4s ease-out both;
+}
+
+@keyframes projectsRise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 움직임 줄이기 설정이면 처음부터 다 보이기 */
+@media (prefers-reduced-motion: reduce) {
+    .projects .projects-title,
+    .projects .projects-bar,
+    .projects .projects-desc {
+        opacity: 1;
+        animation: none;
+    }
+}

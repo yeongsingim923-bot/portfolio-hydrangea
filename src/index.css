@@ -1,0 +1,158 @@
+/* 공통 스타일 */
+
+/* 폰트 */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
+    font-weight: 900;
+    font-display: swap;
+}
+
+/* 색상 · 폰트 변수 */
+:root {
+    --cream: #F5EAD5;
+    --coral: #E98773;
+    --blue: #255B9B;
+    --blue-dark: #1B3F6B;
+
+    --font-title: 'Pretendard', sans-serif;
+    --font-serif: 'Instrument Serif', serif;
+    --font-body: 'Pretendard', sans-serif;
+
+    --side: 80px;
+
+    /* 시안(1440 x 900)의 1px: 화면이 좁거나 낮으면 같이 작아짐 */
+    --u: min(1px, 100vw / 1440, 100vh / 900);
+    /* 고정 메뉴 높이 */
+    --header: clamp(72px, 100vh * 110 / 900, 110px);
+}
+
+/* 휴대폰 · 태블릿 세로는 비율로 줄이지 않음 */
+@media (max-width: 768px) {
+    :root {
+        --u: 1px;
+        --header: 110px;
+    }
+}
+
+/* 리셋 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow: hidden;            /* 기본 스크롤 끄기: 휠은 JS가 처리 */
+}
+
+/* 공통 레이아웃: 섹션 하나 = 화면 한 장 */
+.section {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;            /* 넘친 꽃은 다음 섹션에 안 보이게 */
+}
+
+/* 메뉴 아래 섹션들은 고정 메뉴 높이만큼 아래에서 시작 */
+.main .section {
+    padding: var(--header) 0 0;
+}
+
+.inner {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 var(--side);
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--blue);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* 공통 레이아웃 */
+.section {
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.inner {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 var(--side);
+}
+
+/* 움직임 줄이기 설정 */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* 드래그해서 선택한 글자 */
+::selection {
+    background-color: #f6623e;
+    color: #fff;
+}
+
+/* 드래그할 때 꽃 같은 이미지까지 색이 덮이지 않게 */
+img {
+    -webkit-user-select: none;
+    user-select: none;
+}
