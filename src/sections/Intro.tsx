@@ -1,11 +1,12 @@
 import { lazy, Suspense, useCallback, useState } from "react";
 import "../css/sections/Intro.css";
 import HandwrittenName from "../components/HandwrittenName";
+import { asset } from "../data/asset";
 
 // three.js가 커서 따로 불러오기 (그동안은 원래 이미지가 보임)
 const HydrangeaPoints = lazy(() => import("../components/HydrangeaPoints"));
 
-const HYDRANGEA = "/images/sections/Intro/hydrangea.png";
+const HYDRANGEA = asset("images/sections/Intro/hydrangea.png");
 
 function Intro() {
     const [ready, setReady] = useState(false);   // 점묘 수국이 준비됐는지
@@ -27,7 +28,7 @@ function Intro() {
                     <div className="intro-water"></div>
                     <img
                         className="intro-floating"
-                        src="/images/sections/Intro/hydrangea-floating.png"
+                        src={asset("images/sections/Intro/hydrangea-floating.png")}
                         alt=""
                     />
                 </div>

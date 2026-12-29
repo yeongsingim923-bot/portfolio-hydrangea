@@ -2,6 +2,7 @@ import { useState } from "react";
 import "../css/sections/Projects.css";
 import { projectData } from "../data/projectData";
 import Pager from "../components/Pager";
+import { asset } from "../data/asset";
 import useStarted from "../hooks/UseStarted";
 
 // 한 페이지에 보여 줄 프로젝트 수
@@ -63,7 +64,7 @@ function Projects() {
 
                 <img
                     className="projects-flowers"
-                    src="/images/sections/projects/flowers.png"
+                    src={asset("images/sections/projects/flowers.png")}
                     alt=""
                 />
             </div>
@@ -85,7 +86,8 @@ function Projects() {
                         <div className="projects-list-col">
                             <div className="projects-list-head">
                                 <span>PROJECTS</span>
-                                <span>HOVER TO OPEN</span>
+                                <span className="projects-hint-hover">HOVER TO OPEN</span>
+                                <span className="projects-hint-tap">TAP TO OPEN</span>
                             </div>
 
                             <ul

@@ -1,3 +1,5 @@
+import { asset } from "./asset";
+
 // 프로젝트 하나의 모양
 export type Project = {
     id: number;
@@ -12,7 +14,7 @@ export type Project = {
     github: string;     // 깃허브 주소
 };
 
-const IMG = "/images/sections/projects";
+const IMG = asset("images/sections/projects");
 
 export const projectData: Project[] = [
     {

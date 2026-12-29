@@ -54,6 +54,20 @@
 }
 
 @media (max-width: 768px) {
+    .footer-inner {
+        padding: 0 var(--side) 20px;
+    }
+
+    .footer-bottom {
+        padding: 22px 0 0;
+    }
+
+    .footer-floating {
+        top: -13px;
+        left: 24px;
+        width: 96px;
+    }
+
     .copyright,
     .back-to-top {
         font-size: 13px;

@@ -1,4 +1,5 @@
 import "../css/sections/MainVisual.css";
+import { asset } from "../data/asset";
 import useStarted from "../hooks/UseStarted";
 
 function MainVisual() {
@@ -38,7 +39,7 @@ function MainVisual() {
                     <div className="mv-water"></div>
                     <img
                         className="mv-floating"
-                        src="/images/sections/Intro/hydrangea-floating.png"
+                        src={asset("images/sections/Intro/hydrangea-floating.png")}
                         alt=""
                     />
                 </div>
@@ -46,7 +47,7 @@ function MainVisual() {
                 {/* 오른쪽 꽃 */}
                 <img
                     className="mv-flowers"
-                    src="/images/sections/MainVisual/flowers.png"
+                    src={asset("images/sections/MainVisual/flowers.png")}
                     alt=""
                 />
             </div>

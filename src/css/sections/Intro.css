@@ -109,7 +109,7 @@
 /* 태블릿 세로 · 휴대폰: 위에는 수국, 그 아래에 이름 */
 @media (max-width: 768px) {
     .intro {
-        --flower: min(100vw / 700, 100vh / 1520);
+        --flower: min(100vw / 700, 100dvh / 1520);
         --side: 24px;
     }
 
@@ -137,6 +137,13 @@
 
     .intro-since {
         padding: 16px 0 0;
+    }
+}
+
+/* 높이가 낮은 휴대폰: 수국을 조금 더 작게 */
+@media (max-width: 768px) and (max-height: 620px) {
+    .intro {
+        --flower: min(100vw / 700, 100dvh / 1800);
     }
 }
 

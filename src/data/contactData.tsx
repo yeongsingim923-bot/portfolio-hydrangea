@@ -1,3 +1,5 @@
+import { asset } from "./asset";
+
 // 연락처 한 줄의 모양
 export type Contact = {
     label: string;                          // 왼쪽 작은 글자
@@ -11,7 +13,7 @@ export const contactData: Contact[] = [
     {
         label: "RESUME",
         text: "이력서 PDF 다운로드",
-        href: "/resume.pdf",
+        href: asset("resume.pdf"),
         fileName: "김영신_이력서.pdf",
         icon: "down",
     },

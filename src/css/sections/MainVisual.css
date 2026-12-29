@@ -231,3 +231,71 @@
         animation: none;
     }
 }
+
+/* 태블릿 세로 · 휴대폰: 글자는 위, 꽃은 오른쪽 아래 */
+@media (max-width: 768px) {
+    .main-visual-inner {
+        padding: 6dvh var(--side) 0;
+    }
+
+    .mv-title {
+        font-size: 19vw;
+    }
+
+    .mv-row-care .mv-title {
+        font-size: 13vw;
+        white-space: nowrap;
+    }
+
+    .mv-row-care {
+        gap: 3vw;
+        padding: 2.5dvh 0 0;
+    }
+
+    .mv-divider {
+        height: 16vw;
+        margin: 0 3.5vw;
+    }
+
+    .mv-name {
+        font-size: 4.8vw;
+        white-space: nowrap;
+    }
+
+    .mv-bar {
+        width: 10vw;
+        height: 2.6vw;
+    }
+
+    .mv-desc {
+        padding: 4dvh 0 0;
+        font-size: 14px;
+        line-height: 1.5;
+        word-break: keep-all;
+    }
+
+    .mv-water-area {
+        margin: auto 0 9dvh;
+        padding: 0;
+    }
+
+    .mv-floating {
+        left: 24px;
+        width: 48px;
+    }
+
+    .mv-flowers {
+        top: auto;
+        right: -42vw;
+        bottom: -10vw;
+        width: min(112vw, 62dvh);
+    }
+
+    .is-started .mv-care {
+        --gap: 3vw;
+    }
+
+    .is-started .mv-name {
+        --gap: 3.5vw;
+    }
+}

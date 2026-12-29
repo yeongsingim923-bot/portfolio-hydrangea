@@ -2,6 +2,7 @@ import "../css/sections/Contact.css";
 import { contactData } from "../data/contactData";
 import type { Contact as ContactItem } from "../data/contactData";
 import Footer from "../components/Footer";
+import { asset } from "../data/asset";
 import useStarted from "../hooks/UseStarted";
 
 // 화살표 모양
@@ -66,7 +67,7 @@ function Contact() {
                 {/* 꽃 */}
                 <img
                     className="contact-flowers"
-                    src="/images/sections/contact/flowers.png"
+                    src={asset("images/sections/contact/flowers.png")}
                     alt=""
                 />
             </div>

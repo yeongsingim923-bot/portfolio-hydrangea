@@ -1,4 +1,5 @@
 import "../css/components/Footer.css";
+import { asset } from "../data/asset";
 
 function Footer() {
 
@@ -9,7 +10,7 @@ function Footer() {
                 <div className="footer-water">
                     <img
                         className="footer-floating"
-                        src="/images/sections/contact/hydrangea-floating.png"
+                        src={asset("images/sections/contact/hydrangea-floating.png")}
                         alt=""
                     />
                 </div>

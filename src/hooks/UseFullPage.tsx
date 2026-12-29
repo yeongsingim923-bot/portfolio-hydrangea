@@ -6,6 +6,8 @@ const SECTION_IDS = ["intro", "about", "projects", "contact"];
 const DURATION = 900;
 // ★ 휠이 이만큼 조용해야 다음 넘김을 받음 (관성 스크롤 막기)
 const QUIET = 200;
+// 손가락을 이만큼(px) 밀어야 넘어감
+const SWIPE = 50;
 
 export default function useFullPage() {
     const indexRef = useRef(0);
@@ -89,6 +91,34 @@ export default function useFullPage() {
             }
         };
 
+        // 터치: 위아래로 밀면 한 페이지 (두 손가락 확대는 그대로 두기)
+        let touchX = 0;
+        let touchY = 0;
+        let swiping = false;
+
+        const onTouchStart = (e: TouchEvent) => {
+            swiping = e.touches.length === 1;
+            touchX = e.touches[0].clientX;
+            touchY = e.touches[0].clientY;
+        };
+
+        const onTouchMove = (e: TouchEvent) => {
+            if (e.touches.length > 1) {
+                swiping = false;
+                return;
+            }
+            if (e.cancelable) e.preventDefault();
+        };
+
+        const onTouchEnd = (e: TouchEvent) => {
+            if (!swiping) return;
+            swiping = false;
+            const moveX = touchX - e.changedTouches[0].clientX;
+            const moveY = touchY - e.changedTouches[0].clientY;
+            if (Math.abs(moveY) < SWIPE || Math.abs(moveY) < Math.abs(moveX)) return;
+            if (!lockRef.current) goTo(indexRef.current + (moveY > 0 ? 1 : -1));
+        };
+
         // 메뉴, ENTER, BACK TO TOP 같은 #링크 클릭
         const onClick = (e: MouseEvent) => {
             const link = (e.target as HTMLElement).closest('a[href^="#"]');
@@ -110,6 +140,9 @@ export default function useFullPage() {
         window.addEventListener("scroll", syncToScroll);   // 위치가 조금 늦게 돌아오는 경우
         window.addEventListener("wheel", onWheel, { passive: false });
         window.addEventListener("keydown", onKey);
+        window.addEventListener("touchstart", onTouchStart, { passive: true });
+        window.addEventListener("touchmove", onTouchMove, { passive: false });
+        window.addEventListener("touchend", onTouchEnd);
         document.addEventListener("click", onClick);
         window.addEventListener("resize", onResize);
 
@@ -118,6 +151,9 @@ export default function useFullPage() {
             stopSync();
             window.removeEventListener("wheel", onWheel);
             window.removeEventListener("keydown", onKey);
+            window.removeEventListener("touchstart", onTouchStart);
+            window.removeEventListener("touchmove", onTouchMove);
+            window.removeEventListener("touchend", onTouchEnd);
             document.removeEventListener("click", onClick);
             window.removeEventListener("resize", onResize);
         };
